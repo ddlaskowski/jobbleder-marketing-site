@@ -354,6 +354,16 @@ export const blogPosts: BlogPost[] = [
             ],
             },
             {
+            type: "paragraph",
+            text: "I dagens Jobbleder kan du opprette et ubegrenset antall fakturaer gratis og laste dem ned som PDF med Jobbleder-vannmerke. Du sender filen selv til kunden. EHF-fakturering er under utvikling og er foreløpig ikke tilgjengelig i Jobbleder.",
+            },
+            {
+            type: "textLink",
+            href: "/ehf-faktura",
+            standalone: true,
+            label: "Les om EHF-støtten vi forbereder",
+            },
+            {
             type: "heading",
             text: "Hvorfor velge en nettbasert løsning?",
             },
@@ -571,6 +581,16 @@ export const blogPosts: BlogPost[] = [
         {
           type: "paragraph",
           text: "Jobbleder lar deg opprette faktura og eksportere PDF i Free. PDF-en har Jobbleder-vannmerke; Premium gir andre valg for firmalogo og PDF-profil. Du kontrollerer og laster ned fakturaen, og sender den selv til kunden."
+        },
+        {
+          type: "paragraph",
+          text: "Opplysningene i fakturaen og formatet den sendes i er to forskjellige spørsmål. En vanlig PDF er ikke en strukturert elektronisk faktura. De nye kravene til elektronisk fakturering har overgangsregler og unntak."
+        },
+        {
+          type: "textLink",
+          href: "/blogg/nye-krav-til-e-fakturering-2027",
+          standalone: true,
+          label: "Les om de nye kravene til elektronisk fakturering"
         },
         {
           type: "link",
@@ -791,7 +811,7 @@ export const blogPosts: BlogPost[] = [
         title: "Hvordan lage en faktura gratis på nett?",
         slug: "hvordan-lage-gratis-faktura",
         summary:
-            "Lær hvordan du kan lage en profesjonell faktura gratis på nett, uten nedlasting og uten kompliserte systemer.",
+            "Lær hvordan du kan lage en profesjonell faktura gratis på nett, uten å installere et program. Du kan laste ned den ferdige fakturaen som PDF.",
         category: "Faktura",
         tags: [
             "faktura",
@@ -869,6 +889,16 @@ export const blogPosts: BlogPost[] = [
             {
             type: "note",
             text: "Kontroller kunde, datoer, fakturalinjer, MVA og betalingsinformasjon før du genererer PDF-en. Nedlasting og sending til kunden er separate handlinger; du sender filen selv utenfor Jobbleder.",
+            },
+            {
+            type: "paragraph",
+            text: "PDF kan fortsatt brukes når det ikke gjelder krav om strukturert elektronisk fakturering, forutsatt at øvrige fakturakrav er oppfylt. EHF-fakturering er under utvikling og er foreløpig ikke tilgjengelig i Jobbleder.",
+            },
+            {
+            type: "textLink",
+            href: "/blogg/nye-krav-til-e-fakturering-2027",
+            standalone: true,
+            label: "Undersøk hvilke fakturakrav som gjelder fra 2027",
             },
             {
             type: "cta",
@@ -1388,6 +1418,16 @@ export const blogPosts: BlogPost[] = [
                 "type": "textLink",
                 "href": "/fakturaprogram-gratis",
                 "label": "Les om faktura i Jobbleder"
+            },
+            {
+                "type": "paragraph",
+                "text": "Et kontrollert fakturagrunnlag er nyttig uansett hvilket format fakturaen skal sendes i. Jobbleder forbereder støtte for EHF-fakturering. Funksjonaliteten er under utvikling og er foreløpig ikke tilgjengelig."
+            },
+            {
+                "type": "textLink",
+                "href": "/ehf-faktura",
+                "standalone": true,
+                "label": "Se hvordan EHF er planlagt inn i arbeidsflyten"
             }
         ],
     },
@@ -1548,7 +1588,7 @@ export const blogPosts: BlogPost[] = [
             },
             {
             type: "cta",
-            text: "Vil du sende faktura raskere og mer oversiktlig? Prøv Jobbleder gratis.",
+            text: "Vil du lage faktura raskere og få bedre oversikt? Prøv Jobbleder gratis.",
             },
             {
             type: "link",

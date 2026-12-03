@@ -51,6 +51,8 @@ export default function InvoiceRequirementsPage() {
         <div className={styles.sectionIntro}><p className={styles.eyebrow}>02 / AVHENGER AV VIRKSOMHETEN OG SALGET</p><h2 id="conditional-title">Noen opplysninger gjelder når vilkårene er oppfylt.</h2></div>
         <div className={styles.conditions}><div><h3>MVA-registrering</h3><p>{registration}</p></div><div><h3>Satser og avgiftsbehandling</h3><p>Har samme faktura ulike MVA-satser, eller både MVA-pliktige og MVA-frie salg, skal dette spesifiseres på egne linjer. Velg behandlingen som gjelder den faktiske leveransen.</p></div><div><h3>Foretaksform</h3><p>{companyType.text}</p></div></div>
         <p className={styles.note}>Også tidspunktet for fakturering og andre dokumentasjonskrav må vurderes ut fra salget og reglene som gjelder. Fakturadato, leveringsdato og betalingsforfall er forskjellige opplysninger.</p>
+        <p>Krav til opplysningene i fakturaen må skilles fra krav til fakturaformatet. Fra 1. januar 2027 innføres nye krav til elektronisk fakturering mellom bokføringspliktige virksomheter, med overgangsregler og unntak. En vanlig PDF er ikke en strukturert elektronisk faktura.</p>
+        <div><Link className={styles.textLink} href="/blogg/nye-krav-til-e-fakturering-2027">Les om elektronisk fakturering, overgangsregler og unntak</Link></div>
         <a className={styles.textLink} href="https://www.skatteetaten.no/bedrift-og-organisasjon/avgifter/mva/registrere-endre-slette/">Skatteetaten: MVA-registrering <span aria-hidden="true">↗</span></a>
       </SectionContainer></section>
 
