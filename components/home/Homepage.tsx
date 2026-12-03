@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome"
 import { ApplicationCTA, FeatureIntroduction, ProductMedia, REGISTRATION_GUIDANCE, ResourceLink, SectionContainer } from "@/components/site/Primitives"
 import site from "@/components/site/site.module.css"
 import styles from "./home.module.css"
+import EhfAnnouncement from "./EhfAnnouncement"
 
 const resourceGroups = [
   { title: "Faktura", links: [["/fakturaprogram-gratis", "Gratis fakturaprogram"], ["/lage-faktura", "Slik lager du faktura"], ["/faktura-eksempel", "Fakturaeksempel"], ["/faktura-krav", "Hva skal en faktura inneholde?"]] },
@@ -38,6 +39,7 @@ export default function Homepage() {
             <div className={styles.heroActions}><ApplicationCTA>Start gratis</ApplicationCTA><a href="#workflow-title" className={site.textLink}>Se hvordan det fungerer <span aria-hidden="true">↓</span></a></div>
             <p className={site.registration + " " + styles.heroGuidance}>{REGISTRATION_GUIDANCE}</p>
           </div>
+          <EhfAnnouncement />
           <div className={styles.overview}><ProductMedia image={{ ...images.overview, alt: "Oversikt i Jobbleder med hurtigvalg for registreringer og dokumenter" }} mobileImage={{ ...images.overviewMobile, alt: "Oversikt i Jobbleder med hurtigvalg for registreringer og dokumenter" }} originalSrc={original(images.overview)} caption="Eksempel på oversikten i Jobbleder. På mobil vises hurtigvalg for registrering og faktura." sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1087px) calc(100vw - 48px), 1040px" priority /></div>
         </SectionContainer>
       </section>
