@@ -84,6 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
                     day: "numeric",
                   })}
                 </span>
+                {post.author && <span className="text-gray-600">Av {post.author.name}</span>}
               </div>
 
               <h1 className="mt-4 text-4xl font-bold text-gray-900">
@@ -117,8 +118,8 @@ export default async function BlogPostPage({ params }: Props) {
               description: post.summary,
               datePublished: post.createdAt,
               author: {
-                "@type": "Person",
-                name: "Damian Laskowski",
+                "@type": post.author?.type ?? "Person",
+                name: post.author?.name ?? "Damian Laskowski",
               },
               publisher: {
                 "@type": "Organization",
@@ -142,6 +143,9 @@ export default async function BlogPostPage({ params }: Props) {
                 }
 
                 if (block.type === "textLink") {
+                  if (block.standalone) {
+                    return <div key={index}><Link href={block.href} className={articleStyles.textLink}>{block.label}</Link></div>
+                  }
                   return <Link key={index} href={block.href} className={articleStyles.textLink}>{block.label}</Link>
                 }
 
@@ -158,6 +162,9 @@ export default async function BlogPostPage({ params }: Props) {
                 }
 
                 if (block.type === "heading") {
+                  if (block.level === 3) {
+                    return <h3 key={index} className="text-xl font-bold text-gray-900">{block.text}</h3>
+                  }
                   return (
                     <h2
                       key={index}
@@ -165,6 +172,25 @@ export default async function BlogPostPage({ params }: Props) {
                     >
                       {block.text}
                     </h2>
+                  )
+                }
+
+                if (block.type === "table") {
+                  return (
+                    <div key={index} className="overflow-x-auto">
+                      <table className="w-full table-fixed border-collapse text-left text-sm leading-7 text-gray-700">
+                        <caption className="sr-only">{block.caption}</caption>
+                        <thead className="bg-gray-50 text-gray-900">
+                          <tr>{block.columns.map(column => <th key={column} scope="col" className="border border-gray-200 p-3 align-top wrap-break-word">{column}</th>)}</tr>
+                        </thead>
+                        <tbody>{block.rows.map((row, rowIndex) => (
+                          <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0
+                            ? <th key={cellIndex} scope="row" className="border border-gray-200 p-3 align-top font-medium wrap-break-word">{cell}</th>
+                            : <td key={cellIndex} className="border border-gray-200 p-3 align-top wrap-break-word">{cell}</td>
+                          )}</tr>
+                        ))}</tbody>
+                      </table>
+                    </div>
                   )
                 }
 
