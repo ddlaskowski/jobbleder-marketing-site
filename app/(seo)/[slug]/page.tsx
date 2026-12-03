@@ -26,6 +26,7 @@ import OfferExamplePage from "@/components/product/offer/OfferExamplePage"
 import OfferGuidePage from "@/components/product/offer/OfferGuidePage"
 import ContractEditorialMedia from "@/components/product/contract/ContractEditorialMedia"
 import ContractGuidePage from "@/components/product/contract/ContractGuidePage"
+import EhfProductPage from "@/components/product/ehf/EhfProductPage"
 
 function buildFaqJsonLd(faqs: { q: string; a: string }[]) {
   return {
@@ -79,6 +80,7 @@ export default async function SEOPage({ params }: Props) {
   const { slug } = await params
   const page = getPage(slug)
   if (!page) return notFound()
+  if (slug === "ehf-faktura") return <EhfProductPage />
   if (slug === "fakturaprogram-gratis") return <InvoiceProductPage />
   if (slug === "faktura-eksempel") return <InvoiceExamplePage />
   if (slug === "lage-faktura") return <InvoiceGuidePage />

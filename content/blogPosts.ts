@@ -190,6 +190,7 @@ export const blogPosts: BlogPost[] = [
             { type: "paragraph", text: "Som en del av den videre utviklingen av Jobbleder forbereder vi støtte for EHF-fakturering." },
             { type: "paragraph", text: "Vi ønsker å gjøre det enklere for håndverkere å håndtere fakturering til både privatkunder og bedriftskunder, uten å måtte organisere hele arbeidsprosessen i flere separate verktøy." },
             { type: "note", text: "EHF-fakturering er under utvikling og er foreløpig ikke tilgjengelig i Jobbleder." },
+            { type: "textLink", href: "/ehf-faktura", label: "EHF-fakturering for håndverkere" },
             { type: "paragraph", text: "Du kan allerede opprette en gratis konto og begynne å organisere kunder, prosjekter og dokumentasjon for arbeidet ditt." },
             { type: "textLink", href: "/lage-faktura", label: "Se hvordan du oppretter og laster ned en faktura som PDF i Jobbleder" },
             { type: "textLink", href: "/fakturaprogram-gratis", label: "Se dagens fakturaprogram og hva Free inkluderer" },

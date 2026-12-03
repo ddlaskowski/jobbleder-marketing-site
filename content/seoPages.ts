@@ -1,3 +1,5 @@
+import { ehfSeoPage } from "./ehfProduct"
+
 export type FAQItem = { q: string; a: string }
 
 export type DownloadResourceItem = {
@@ -1359,5 +1361,6 @@ export const seoPages: SEOPage[] = [
         ]
       }
     ]
-  }
+  },
+  ehfSeoPage,
 ]
