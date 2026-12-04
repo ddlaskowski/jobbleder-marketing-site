@@ -15,6 +15,7 @@ import BlogProductExample from "@/components/blog/BlogProductExample"
 import articleStyles from "@/components/blog/blogProductExample.module.css"
 import InvoiceFigure from "@/components/editorial/InvoiceFigure"
 import ContractMedia from "@/components/product/contract/ContractMedia"
+import ProcessDiagram from "@/components/blog/ProcessDiagram"
 
 
 type Params = { slug: string }
@@ -132,6 +133,14 @@ export default async function BlogPostPage({ params }: Props) {
           <Container>
             <div className="max-w-3xl space-y-8">
               {post.blocks.map((block, index) => {
+                if (block.type === "processDiagram") {
+                  return <ProcessDiagram key={index} {...block} />
+                }
+                if (block.type === "linkedParagraph") {
+                  return <p key={index} className="leading-8 text-gray-700">{block.parts.map((part, i) => part.href
+                    ? <Link key={i} href={part.href} className={articleStyles.inlineLink}>{part.text}</Link>
+                    : part.text)}</p>
+                }
                 if (block.type === "contractVisual") {
                   return <ContractMedia key={index} variant={block.variant} />
                 }
@@ -177,7 +186,7 @@ export default async function BlogPostPage({ params }: Props) {
 
                 if (block.type === "table") {
                   return (
-                    <div key={index} className="overflow-x-auto">
+                    <div key={index} className={block.scrollable ? `overflow-x-auto ${articleStyles.scrollTable}` : "overflow-x-auto"} tabIndex={block.scrollable ? 0 : undefined} role={block.scrollable ? "region" : undefined} aria-label={block.scrollable ? block.caption : undefined}>
                       <table className="w-full table-fixed border-collapse text-left text-sm leading-7 text-gray-700">
                         <caption className="sr-only">{block.caption}</caption>
                         <thead className="bg-gray-50 text-gray-900">

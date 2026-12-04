@@ -1,4 +1,15 @@
 import type { ContractVisual } from "./contractProductVisuals"
+import { ehfA04 } from "./ehfA04"
+import { ehfA03 } from "./ehfA03"
+import { ehfA02 } from "./ehfA02"
+
+export type BlogProcessDiagramBlock = {
+  type: "processDiagram"
+  id: string
+  label: string
+  flows: { title: string; steps: string[]; emphasizeLast?: boolean }[]
+  caption: string
+}
 
 export type BlogProductExampleBlock = {
   type: "productExample"
@@ -9,10 +20,12 @@ export type BlogProductExampleBlock = {
 }
 
 export type BlogBlock =
+  | BlogProcessDiagramBlock
+  | { type: "linkedParagraph"; parts: { text: string; href?: string }[] }
   | { type: "contractVisual"; variant: ContractVisual }
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string; level?: 2 | 3 }
-  | { type: "table"; caption: string; columns: string[]; rows: string[][] }
+  | { type: "table"; caption: string; columns: string[]; rows: string[][]; scrollable?: boolean }
   | { type: "list"; items: string[] }
   | { type: "cta"; text: string }
   | { type: "link"; href: string; label: string }
@@ -41,6 +54,9 @@ export type BlogPost = {
 }
 
 export const blogPosts: BlogPost[] = [
+    ehfA04,
+    ehfA03,
+    ehfA02,
     {
         id: 19,
         contentId: "EHF-A01",
@@ -67,7 +83,7 @@ export const blogPosts: BlogPost[] = [
                 "EHF er en sentral standard for elektronisk fakturering i Norge.",
                 "Fra 1. januar 2030 innføres det også krav om å kunne motta elektroniske fakturaer, med de unntakene som følger av regelverket."
             ] },
-            { type: "paragraph", text: "Frem til 1. januar 2030 gjelder plikten til å sende elektronisk faktura i praksis bare når mottakeren har funksjonalitet til å motta slike fakturaer. Dersom kunden ikke kan motta elektroniske fakturaer, kan andre fakturaformater fortsatt være aktuelle, forutsatt at øvrige krav er oppfylt." },
+            { type: "paragraph", text: "Frem til 1. januar 2030 gjelder sendeplikten i praksis når den bokføringspliktige mottakeren er registrert for mottak i ELMA eller et annet SMP-register som er godkjent av Peppol-nettverket. Overgangsregler og unntak kan ha betydning for hvilke krav som gjelder." },
             { type: "paragraph", text: "Det er derfor lurt å undersøke hvilke krav som gjelder for bedriften din, og om fakturaprogrammet ditt støtter elektronisk fakturering." },
             { type: "heading", text: "Hva er en elektronisk faktura?" },
             { type: "paragraph", text: "En elektronisk faktura er en faktura som sendes og mottas i et strukturert elektronisk format. Informasjonen kan leses og behandles automatisk av mottakerens økonomi- eller regnskapssystem." },
@@ -91,7 +107,7 @@ export const blogPosts: BlogPost[] = [
             { type: "paragraph", text: "EHF har lenge vært brukt ved fakturering til offentlige virksomheter i Norge. Formatet brukes også av mange private bedrifter." },
             { type: "paragraph", text: "Med de nye kravene til elektronisk fakturering blir det enda viktigere for små bedrifter å ha tilgang til et fakturaprogram som støtter EHF eller andre elektroniske fakturaformater som oppfyller regelverket." },
             { type: "paragraph", text: "Det er viktig å skille mellom selve lovkravet om elektronisk fakturering og EHF som en konkret standard for å oppfylle dette kravet." },
-            { type: "paragraph", text: "I overgangsperioden frem til 1. januar 2030 kan også andre strukturerte elektroniske fakturaformater benyttes dersom de oppfyller kravene i bokføringsloven." },
+            { type: "paragraph", text: "I perioden 1. januar 2027 til 31. desember 2029 kan partene avtale å bruke andre elektroniske fakturaformater enn de godkjente standardene. Formatet må oppfylle kravene i bokføringsloven til strukturert elektronisk faktura som er egnet for automatisert behandling." },
             { type: "heading", text: "Hvem gjelder de nye fakturakravene for?" },
             { type: "paragraph", text: "De nye kravene retter seg mot bokføringspliktige virksomheter." },
             { type: "paragraph", text: "For mange norske håndverkere vil dette være relevant, enten virksomheten drives som enkeltpersonforetak eller aksjeselskap." },
